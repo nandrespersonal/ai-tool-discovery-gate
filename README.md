@@ -32,6 +32,16 @@ Organizations suffer from AI tool sprawl because teams repeatedly build capabili
 
 The product should connect to existing catalogs and inventories rather than replace them. The primary output is not search results. The primary output is an explainable recommendation supported by evidence.
 
+## Steamroll Risk
+
+AI Tool Discovery Gate also evaluates **Steamroll Risk**: the risk that a proposed tool is mostly scaffolding around a temporary model, platform, or ecosystem limitation.
+
+Sam Altman framed this risk bluntly:
+
+> "There are two strategies to build on AI right now. There's one strategy which is to assume the model is not going to get better and then you kind of build all these little things on top of it. There's another strategy which is build assuming that OpenAI is going to stay on the same rate of trajectory and the models are going to keep getting better at the same pace... when we just do our fundamental job because we have a mission, we're going to steamroll you."
+
+The gate should therefore ask whether the proposed work creates durable value beyond the current model or platform gap. Stronger investments preserve context, trust, governance, integration, workflow ownership, evaluation, or decision memory. Weaker investments only compensate for a short-lived capability limitation.
+
 ## Repository map
 
 - [Product Vision](docs/product-vision.md)
@@ -39,6 +49,7 @@ The product should connect to existing catalogs and inventories rather than repl
 - [Conceptual Architecture](docs/conceptual-architecture.md)
 - [Federated Discovery Model](docs/federated-discovery-model.md)
 - [Recommendation Engine](docs/recommendation-engine.md)
+- [Steamroll Risk](docs/steamroll-risk.md)
 - [Decision Memory](docs/decision-memory.md)
 - [Organizational Learning](docs/organizational-learning.md)
 - [Governance Model](docs/governance-model.md)
