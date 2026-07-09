@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-tool-discovery-gate/schemas/decision-packet.schema.json",
+  "title": "AI Tool Discovery Gate Decision Packet",
+  "type": "object",
+  "required": [
+    "proposal",
+    "searchScope",
+    "evidence",
+    "recommendation",
+    "decisionMemory"
+  ],
+  "properties": {
+    "proposal": {
+      "type": "object",
+      "required": ["name", "summary", "businessProblem", "intendedUsers"],
+      "properties": {
+        "name": { "type": "string" },
+        "summary": { "type": "string" },
+        "businessProblem": { "type": "string" },
+        "intendedUsers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "urgency": { "type": "string" },
+        "expectedOutcome": { "type": "string" }
+      }
+    },
+    "searchScope": {
+      "type": "object",
+      "required": ["sources", "queryTerms"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "inventory-snapshot.schema.json" }
+        },
+        "queryTerms": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "excludedSources": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "evidence-item.schema.json" }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": ["outcome", "rationale"],
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": ["build", "adopt", "extend", "request", "observe", "incubate", "stop"]
+        },
+        "rationale": { "type": "string" },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "conditions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "followUpActions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "decisionMemory": {
+      "$ref": "decision-memory.schema.json"
+    }
+  }
+}

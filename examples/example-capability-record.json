@@ -1,0 +1,13 @@
+{
+  "id": "cap-thread-summarizer",
+  "name": "Thread Summarizer",
+  "capabilityType": "agent",
+  "description": "Summarizes long collaboration threads and extracts action items.",
+  "source": "Internal Agent Catalog",
+  "sourceUrl": "https://example.org/catalog/thread-summarizer",
+  "owner": "Collaboration Platform Team",
+  "contact": "platform-owner@example.org",
+  "keywords": ["summarization", "handoff", "action-items"],
+  "maturity": "supported",
+  "lastUpdated": "2026-01-10T12:00:00Z"
+}

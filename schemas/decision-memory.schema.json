@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-tool-discovery-gate/schemas/decision-memory.schema.json",
+  "title": "Decision Memory",
+  "type": "object",
+  "required": ["decisionId", "owner", "decisionDate", "reviewDate", "recommendation", "rationale", "followUpActions"],
+  "properties": {
+    "decisionId": { "type": "string" },
+    "owner": { "type": "string" },
+    "decisionDate": { "type": "string", "format": "date" },
+    "reviewDate": { "type": "string", "format": "date" },
+    "recommendation": {
+      "type": "string",
+      "enum": ["build", "adopt", "extend", "request", "observe", "incubate", "stop"]
+    },
+    "rationale": { "type": "string" },
+    "followUpActions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

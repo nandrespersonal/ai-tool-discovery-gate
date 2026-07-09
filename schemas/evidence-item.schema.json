@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-tool-discovery-gate/schemas/evidence-item.schema.json",
+  "title": "Evidence Item",
+  "type": "object",
+  "required": ["id", "evidenceType", "summary", "source", "relevance"],
+  "properties": {
+    "id": { "type": "string" },
+    "evidenceType": {
+      "type": "string",
+      "enum": ["exact_match", "adjacent_match", "gap", "owner_signal", "maturity_signal", "blocker", "prior_decision"]
+    },
+    "summary": { "type": "string" },
+    "source": { "type": "string" },
+    "sourceUrl": { "type": "string", "format": "uri" },
+    "capabilityId": { "type": "string" },
+    "relevance": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "notes": { "type": "string" }
+  }
+}

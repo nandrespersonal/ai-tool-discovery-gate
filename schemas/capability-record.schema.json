@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-tool-discovery-gate/schemas/capability-record.schema.json",
+  "title": "Capability Record",
+  "type": "object",
+  "required": ["id", "name", "capabilityType", "description", "source"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "capabilityType": {
+      "type": "string",
+      "enum": ["agent", "plugin", "skill", "mcp_server", "script", "automation", "workflow", "repository", "other"]
+    },
+    "description": { "type": "string" },
+    "source": { "type": "string" },
+    "sourceUrl": { "type": "string", "format": "uri" },
+    "owner": { "type": "string" },
+    "contact": { "type": "string" },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "maturity": {
+      "type": "string",
+      "enum": ["unknown", "experimental", "incubating", "supported", "deprecated"]
+    },
+    "lastUpdated": { "type": "string", "format": "date-time" }
+  }
+}

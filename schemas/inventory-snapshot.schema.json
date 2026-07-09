@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-tool-discovery-gate/schemas/inventory-snapshot.schema.json",
+  "title": "Inventory Snapshot",
+  "type": "object",
+  "required": ["snapshotId", "source", "refreshedAt", "recordCount", "adapter"],
+  "properties": {
+    "snapshotId": { "type": "string" },
+    "source": { "type": "string" },
+    "refreshedAt": { "type": "string", "format": "date-time" },
+    "recordCount": { "type": "integer", "minimum": 0 },
+    "adapter": { "$ref": "catalog-adapter.schema.json" },
+    "schemaVersion": { "type": "string" },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "capability-record.schema.json" }
+    }
+  }
+}

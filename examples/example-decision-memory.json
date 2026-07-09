@@ -1,0 +1,14 @@
+{
+  "decisionId": "decision-support-handoff-summarizer-2026-01-15",
+  "owner": "Support Platform Steward",
+  "decisionDate": "2026-01-15",
+  "reviewDate": "2026-04-15",
+  "recommendation": "extend",
+  "rationale": "An existing thread summarizer covers the core capability. The remaining gap is a support-specific handoff output schema and owner workflow.",
+  "followUpActions": [
+    "Contact Collaboration Platform Team",
+    "Validate extension model",
+    "Define support handoff output fields"
+  ],
+  "tags": ["summarization", "support", "extension"]
+}

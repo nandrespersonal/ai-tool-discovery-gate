@@ -1,0 +1,70 @@
+{
+  "proposal": {
+    "name": "Support handoff summarizer",
+    "summary": "Summarizes long support handoff threads and extracts unresolved questions.",
+    "businessProblem": "Responders spend time reconstructing current status during support handoffs.",
+    "intendedUsers": ["support engineers", "incident responders", "team leads"],
+    "urgency": "medium",
+    "expectedOutcome": "Faster handoffs and clearer ownership."
+  },
+  "searchScope": {
+    "sources": [
+      {
+        "snapshotId": "snapshot-agent-catalog-2026-01-15",
+        "source": "Internal Agent Catalog",
+        "refreshedAt": "2026-01-15T09:30:00Z",
+        "recordCount": 1,
+        "schemaVersion": "1.0.0",
+        "adapter": {
+          "id": "adapter-agent-catalog",
+          "name": "Agent Catalog Adapter",
+          "sourceType": "catalog",
+          "entryPoint": "https://example.org/agent-catalog",
+          "accessMethod": "authenticated",
+          "extractionMethod": "api",
+          "status": "working",
+          "adapterVersion": "0.1.0",
+          "lastSuccessfulRefresh": "2026-01-15T09:30:00Z"
+        }
+      }
+    ],
+    "queryTerms": ["handoff", "summarization", "unresolved questions"],
+    "excludedSources": []
+  },
+  "evidence": [
+    {
+      "id": "evidence-thread-summarizer",
+      "evidenceType": "adjacent_match",
+      "summary": "Existing thread summarizer covers summarization and action-item extraction.",
+      "source": "Internal Agent Catalog",
+      "sourceUrl": "https://example.org/catalog/thread-summarizer",
+      "capabilityId": "cap-thread-summarizer",
+      "relevance": "high",
+      "notes": "Missing support-specific handoff fields."
+    }
+  ],
+  "recommendation": {
+    "outcome": "extend",
+    "rationale": "The core capability exists, but the support-specific workflow needs extension.",
+    "confidence": "medium",
+    "conditions": ["Platform owner confirms extension path."],
+    "followUpActions": [
+      "Contact Collaboration Platform Team",
+      "Define support handoff output schema"
+    ]
+  },
+  "decisionMemory": {
+    "decisionId": "decision-support-handoff-summarizer-2026-01-15",
+    "owner": "Support Platform Steward",
+    "decisionDate": "2026-01-15",
+    "reviewDate": "2026-04-15",
+    "recommendation": "extend",
+    "rationale": "An existing thread summarizer covers the core capability. The remaining gap is a support-specific handoff output schema and owner workflow.",
+    "followUpActions": [
+      "Contact Collaboration Platform Team",
+      "Validate extension model",
+      "Define support handoff output fields"
+    ],
+    "tags": ["summarization", "support", "extension"]
+  }
+}

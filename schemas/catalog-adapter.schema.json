@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ai-tool-discovery-gate/schemas/catalog-adapter.schema.json",
+  "title": "Catalog Adapter",
+  "type": "object",
+  "required": ["id", "name", "sourceType", "accessMethod", "extractionMethod", "status"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "sourceType": {
+      "type": "string",
+      "enum": ["catalog", "registry", "repository", "package_feed", "documentation", "inventory", "other"]
+    },
+    "entryPoint": { "type": "string" },
+    "accessMethod": {
+      "type": "string",
+      "enum": ["public", "authenticated", "private_network", "manual", "unknown"]
+    },
+    "extractionMethod": {
+      "type": "string",
+      "enum": ["api", "json_file", "static_html", "dom", "repository_scan", "package_query", "manual", "unknown"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["planned", "working", "blocked", "failed", "deprecated"]
+    },
+    "adapterVersion": { "type": "string" },
+    "lastSuccessfulRefresh": { "type": "string", "format": "date-time" },
+    "knownFailureMode": { "type": "string" }
+  }
+}
